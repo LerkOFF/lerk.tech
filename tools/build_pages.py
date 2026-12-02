@@ -513,6 +513,11 @@ def blog_post_page(p):
                 words += sum(len(plain(x).split()) for x in val)
             elif kind == "quote":
                 out.append(f"<blockquote><p>{val}</p></blockquote>"); words += len(plain(val).split())
+            elif kind == "video":
+                src, poster, cap = val
+                out.append(f'<figure class="blog-video"><video src="{src}" poster="{poster}" width="1280" height="800" '
+                           f'controls muted loop playsinline preload="metadata"></video><figcaption>{cap}</figcaption></figure>')
+                words += len(plain(cap).split())
             else:
                 raise ValueError(f"{p['slug']}: неизвестный блок {kind}")
         parts.append("\n".join(out))

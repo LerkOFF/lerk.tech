@@ -1080,6 +1080,9 @@ button { font: inherit; }
   font: 700 clamp(1.3rem, 1.05rem + 1vw, 1.75rem)/1.2 var(--font-display); letter-spacing: -.03em;
 }
 .blog-prose h2 + * { margin-top: .85em; }
+.blog-video { margin-left: 0; margin-right: 0; }
+.blog-video video { display: block; width: 100%; height: auto; aspect-ratio: 8 / 5; border-radius: 14px; background: #000; }
+.blog-video figcaption { margin-top: .5em; font-size: .9rem; opacity: .7; line-height: 1.4; }
 .blog-anchor { margin-left: .45em; color: var(--muted); font: 700 .75em var(--font-body); text-decoration: none; opacity: 0; transition: opacity .15s var(--ease); }
 .blog-prose h2:hover .blog-anchor, .blog-anchor:focus-visible { opacity: 1; }
 .blog-prose a { font-weight: 600; }
