@@ -2,11 +2,11 @@
 
 Запуск: python3 tools/build_images.py
 Исходники: скриншоты (tools/shoot*.mjs), картинки гербов, шаблонов метрики,
-ИИ-обложек lodki.site, экран приложения из App Store и аватар из Obsidian
-(Lerk/Аватар/discord.png). В public/assets/img остаются только файлы,
+ИИ-обложек lodki.site, экран приложения из App Store и знак сайта из tools/brand. В public/assets/img остаются только файлы,
 собранные этим скриптом: остальные .webp удаляются, чтобы на сервер не ехал лишний вес.
 Новую картинку для страницы добавлять в списки ниже, а не класть руками.
 """
+import shutil
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageFilter
 
@@ -14,7 +14,7 @@ ROOT = Path(__file__).resolve().parent.parent
 RAW = ROOT / "tools" / "raw"
 IMG = ROOT / "public" / "assets" / "img"
 PUB = ROOT / "public"
-AVATAR = Path("/Users/lerk/Obsidian/value/Lerk/Аватар/discord.png")
+BRAND = ROOT / "tools" / "brand"  # знак сайта: hero-l.png, logo.svg, icon.png (tools/build_brand.mjs)
 
 # Скриншоты сайтов 16:10: имя -> (исходник, нужен крупный 1200px, нужен мелкий 640px)
 SITES = {
@@ -137,28 +137,18 @@ for n in NOTES:
     save(im, f"note-{n}.webp", 1200, 630, q=62)
     save(im, f"note-{n}-sm.webp", 640, 336, q=62)
 
-# Аватар и иконки сайта
-av = Image.open(AVATAR).convert("RGB")
-save(av, "avatar.webp", 880, 880, q=82)
-save(av, "avatar-sm.webp", 440, 440)
+# Знак сайта: картинка первого экрана и иконки (без людей и аватаров)
+hero = Image.open(BRAND / "hero-l.png").convert("RGB")
+save(hero, "mark.webp", 880, 880, q=82)
+save(hero, "mark-sm.webp", 440, 440)
+shutil.copy(BRAND / "logo.svg", IMG / "logo.svg")
 
-face = av.crop((150, 110, 870, 830))  # лицо и волосы, квадрат
-
-
-def round_icon(size):
-    ic = face.resize((size, size), Image.LANCZOS).convert("RGBA")
-    mask = Image.new("L", (size * 4, size * 4), 0)
-    ImageDraw.Draw(mask).ellipse((0, 0, size * 4 - 1, size * 4 - 1), fill=255)
-    ic.putalpha(mask.resize((size, size), Image.LANCZOS))
-    return ic
-
-
-round_icon(32).save(PUB / "favicon-32.png")
-round_icon(120).save(PUB / "favicon-120.png", optimize=True)  # Яндекс берёт в выдачу 120 × 120
-round_icon(192).save(PUB / "icon-192.png")
-round_icon(512).save(PUB / "icon-512.png")
-round_icon(48).save(PUB / "favicon.ico", sizes=[(16, 16), (32, 32), (48, 48)])
-face.resize((180, 180), Image.LANCZOS).save(PUB / "apple-touch-icon.png")
+icon = Image.open(BRAND / "icon.png").convert("RGBA")  # скруглённый, прозрачные углы
+flat = Image.open(BRAND / "icon-flat.png").convert("RGB")  # на весь квадрат: iOS скругляет сам
+for size, name in ((32, "favicon-32.png"), (120, "favicon-120.png"), (192, "icon-192.png"), (512, "icon-512.png")):
+    icon.resize((size, size), Image.LANCZOS).save(PUB / name, optimize=True)  # 120 × 120 Яндекс берёт в выдачу
+icon.resize((256, 256), Image.LANCZOS).save(PUB / "favicon.ico", sizes=[(16, 16), (32, 32), (48, 48)])
+flat.resize((180, 180), Image.LANCZOS).save(PUB / "apple-touch-icon.png", optimize=True)
 
 # Убираем то, что скрипт больше не собирает
 removed = [p.name for p in IMG.glob("*.webp") if p.name not in made]

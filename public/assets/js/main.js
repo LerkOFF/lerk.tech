@@ -168,6 +168,43 @@
     var status = form.querySelector('.brief__status');
     var lastButton = null;
 
+    // Стопка плит рядом с формой: выбрали вид работ, и верхняя плита уходит вниз; сняли, и нижняя возвращается наверх
+    var plateBox = document.querySelector('[data-plates]');
+    if (plateBox) {
+      var stack = Array.prototype.slice.call(plateBox.children);
+      var steps = [];
+      var busy = false;
+      var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var place = function () { stack.forEach(function (el, i) { el.style.setProperty('--p', i); }); };
+      var flip = function (back) {
+        var el = back ? stack[stack.length - 1] : stack[0];
+        var done = function () {
+          if (back) { stack.pop(); stack.unshift(el); } else { stack.shift(); stack.push(el); }
+          el.classList.remove('is-out', 'is-slide');
+          place();
+          setTimeout(next, still ? 0 : 420);
+        };
+        if (still) { done(); return; }
+        el.classList.add(back ? 'is-slide' : 'is-out');
+        setTimeout(done, 270);
+      };
+      var next = function () {
+        if (!steps.length) { busy = false; return; }
+        flip(steps.shift());
+      };
+      var queue = function (back) {
+        steps.push(back);
+        if (steps.length > 6) steps.shift();
+        if (!busy) { busy = true; next(); }
+      };
+      form.addEventListener('change', function (e) {
+        var t = e.target;
+        if (!t || !t.name) return;
+        if (t.name === 'kind') queue(!t.checked);
+        else if (t.name === 'when') queue(false);
+      });
+    }
+
     form.querySelectorAll('button[type="submit"]').forEach(function (b) {
       b.addEventListener('click', function () { lastButton = b; });
     });

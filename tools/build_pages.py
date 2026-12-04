@@ -199,7 +199,7 @@ def service_page(s):
         </div>
       </div>
       <div class="mascot">
-        <img src="/assets/img/avatar-sm.webp" srcset="/assets/img/avatar-sm.webp 440w, /assets/img/avatar.webp 880w" sizes="320px" alt="" width="440" height="440" fetchpriority="high">
+        <img src="/assets/img/mark-sm.webp" srcset="/assets/img/mark-sm.webp 440w, /assets/img/mark.webp 880w" sizes="320px" alt="" width="440" height="440" fetchpriority="high">
         <p class="bubble">{esc(s["bubble"])}</p>
       </div>
     </div>
@@ -571,7 +571,7 @@ def blog_post_page(p):
     {blog_meta(p)}
     <h1 class="blog-head__title" id="page-title">{esc(p["h1"])}</h1>
     <p class="blog-head__lead">{esc(p["lead"])}</p>
-    <p class="blog-by"><img class="blog-by__face" src="/assets/img/avatar-sm.webp" alt="" width="36" height="36"><span>Дмитрий</span></p>
+    <p class="blog-by"><img class="blog-by__face" src="/assets/img/logo.svg" alt="" width="36" height="36"><span>Дмитрий</span></p>
   </header>
 
   <figure class="blog-cover blog-narrow">
@@ -656,7 +656,7 @@ def blog_index_page():
         <p class="hero__lead">Пишу о том, что сделал сам: как устроено, на чём построено и что пока не получилось.</p>
       </div>
       <div class="mascot">
-        <img src="/assets/img/avatar-sm.webp" srcset="/assets/img/avatar-sm.webp 440w, /assets/img/avatar.webp 880w" sizes="320px" alt="" width="440" height="440" fetchpriority="high">
+        <img src="/assets/img/mark-sm.webp" srcset="/assets/img/mark-sm.webp 440w, /assets/img/mark.webp 880w" sizes="320px" alt="" width="440" height="440" fetchpriority="high">
         <p class="bubble">Без воды, с цифрами и честными минусами</p>
       </div>
     </div>
@@ -702,7 +702,7 @@ def main_ld():
         "name": "Дмитрий",
         "alternateName": "lerk",
         "url": f"{SITE}/",
-        "image": f"{SITE}/assets/img/avatar.webp",
+        "image": f"{SITE}/icon-512.png",
         "jobTitle": "Разработчик ИИ-автоматизации, ботов и сайтов",
         "email": "mailto:lerk@joulerk.ru",
         "sameAs": ["https://t.me/joulerkOFF", "https://vk.com/ca7ana", "https://github.com/LerkOFF"],

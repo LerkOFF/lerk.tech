@@ -34,14 +34,15 @@ npm ci --prefix tools
 | `node tools/shoot.mjs` и `node tools/shoot-extra.mjs` | Снять скриншоты проектов в `tools/raw/` |
 | `python3 tools/build_pages.py` | Собрать страницы услуг, блог (`tools/blog.py`), главную и sitemap, затем проверить посты |
 | `python3 tools/check_blog.py` | Проверить правило приватности постов блога |
-| `python3 tools/build_images.py` | Подготовить изображения из исходных скриншотов |
+| `python3 tools/build_images.py` | Подготовить изображения из исходных скриншотов и знака сайта (`tools/brand/`), собрать фавиконки |
+| `node tools/build_brand.mjs` | Отрисовать знак `tools/brand/logo.svg` в PNG для иконок |
 | `python3 tools/build_icons.py` | Обновить SVG-спрайт иконок |
 | `node tools/build_stamp.mjs` | Обновить печать с QR-кодом в HTML |
 | `node tools/og.mjs` | Пересобрать Open Graph изображение |
 | `node tools/review.mjs <url> <файл> <ширина> <высота> <light или dark>` | Снять скриншот страницы |
 | `node tools/parts.mjs <папка> <ширина> <light или dark> <селектор>...` | Снять отдельные блоки |
 
-`tools/raw/` и `tools/node_modules/` не входят в Git. Готовые изображения уже лежат в `public/`; для обычной правки страницы пересобирать их не нужно. Некоторые скрипты подготовки изображений используют локальный аватар из Obsidian и потому зависят от авторского окружения.
+`tools/raw/` и `tools/node_modules/` не входят в Git. Готовые изображения уже лежат в `public/`; для обычной правки страницы пересобирать их не нужно.
 
 ## Обновление сайта
 

@@ -28,7 +28,7 @@
 
   <link rel="preload" href="assets/fonts/unbounded-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/css/style.css?v=20261204a">
+  <link rel="stylesheet" href="assets/css/style.css?v=20261204c">
   <script>
     // Тема до отрисовки, чтобы не мигало: сохранённая вручную или системная.
     (function () {
@@ -61,7 +61,7 @@
       "name": "Дмитрий",
       "alternateName": "lerk",
       "url": "https://lerk.tech/",
-      "image": "https://lerk.tech/assets/img/avatar.webp",
+      "image": "https://lerk.tech/icon-512.png",
       "jobTitle": "Разработчик ИИ-автоматизации, ботов и сайтов",
       "email": "mailto:lerk@joulerk.ru",
       "sameAs": [
@@ -273,7 +273,7 @@
 <header class="top" data-top>
   <div class="wrap top__row">
     <a class="brand" href="#top" aria-label="lerk, в начало страницы">
-      <img class="brand__face" src="assets/img/avatar-sm.webp" alt="" width="40" height="40">
+      <img class="brand__face" src="assets/img/logo.svg" alt="" width="40" height="40">
       <span class="brand__name">lerk</span>
     </a>
 
@@ -325,8 +325,8 @@
         <div class="stack">
           <img class="stack__shot stack__shot--back" src="assets/img/site-lodki-sm.webp" alt="" width="640" height="400">
           <img class="stack__shot stack__shot--front" src="assets/img/site-metrika-sm.webp" alt="" width="640" height="400">
-          <div class="stack__avatar">
-            <img src="assets/img/avatar.webp" alt="Аватар Дмитрия: нарисованный парень с бирюзовыми кудрями на крафтовом фоне" width="880" height="880" fetchpriority="high">
+          <div class="stack__mark">
+            <img src="assets/img/mark.webp" alt="Знак сайта: оранжевая объёмная буква L и курсор-подчёркивание на графитовом фоне" width="880" height="880" fetchpriority="high">
           </div>
           <p class="bubble">Пишите напрямую, без менеджеров</p>
         </div>
@@ -1012,6 +1012,33 @@
             </a>
           </li>
         </ul>
+
+        <div class="plates" data-plates aria-hidden="true">
+        <div class="plates__item" style="--p:0"><svg viewBox="0 0 320 176" focusable="false">
+          <defs><linearGradient id="pl-graphite" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3a3a43"/><stop offset="1" stop-color="#202026"/></linearGradient></defs>
+          <path d="M28 74L160 129V153L28 98Z" fill="#17171b" stroke="#17171b" stroke-width="14" stroke-linejoin="round"/>
+          <path d="M160 129L292 74V98L160 153Z" fill="#0f0f12" stroke="#0f0f12" stroke-width="14" stroke-linejoin="round"/>
+          <path d="M160 19L292 74L160 129L28 74Z" fill="url(#pl-graphite)" stroke="url(#pl-graphite)" stroke-width="14" stroke-linejoin="round"/>
+        </svg></div>
+        <div class="plates__item" style="--p:1"><svg viewBox="0 0 320 176" focusable="false">
+          <defs><linearGradient id="pl-orange" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff8a52"/><stop offset="1" stop-color="#e0541a"/></linearGradient></defs>
+          <path d="M28 74L160 129V153L28 98Z" fill="#b8400f" stroke="#b8400f" stroke-width="14" stroke-linejoin="round"/>
+          <path d="M160 129L292 74V98L160 153Z" fill="#93330b" stroke="#93330b" stroke-width="14" stroke-linejoin="round"/>
+          <path d="M160 19L292 74L160 129L28 74Z" fill="url(#pl-orange)" stroke="url(#pl-orange)" stroke-width="14" stroke-linejoin="round"/>
+        </svg></div>
+        <div class="plates__item" style="--p:2"><svg viewBox="0 0 320 176" focusable="false">
+          <defs><linearGradient id="pl-forest" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22977d"/><stop offset="1" stop-color="#0f6b57"/></linearGradient></defs>
+          <path d="M28 74L160 129V153L28 98Z" fill="#0c4f41" stroke="#0c4f41" stroke-width="14" stroke-linejoin="round"/>
+          <path d="M160 129L292 74V98L160 153Z" fill="#093b31" stroke="#093b31" stroke-width="14" stroke-linejoin="round"/>
+          <path d="M160 19L292 74L160 129L28 74Z" fill="url(#pl-forest)" stroke="url(#pl-forest)" stroke-width="14" stroke-linejoin="round"/>
+        </svg></div>
+        <div class="plates__item" style="--p:3"><svg viewBox="0 0 320 176" focusable="false">
+          <defs><linearGradient id="pl-sand" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fcf8ef"/><stop offset="1" stop-color="#eadfcc"/></linearGradient></defs>
+          <path d="M28 74L160 129V153L28 98Z" fill="#cfc2aa" stroke="#cfc2aa" stroke-width="14" stroke-linejoin="round"/>
+          <path d="M160 129L292 74V98L160 153Z" fill="#b8aa8f" stroke="#b8aa8f" stroke-width="14" stroke-linejoin="round"/>
+          <path d="M160 19L292 74L160 129L28 74Z" fill="url(#pl-sand)" stroke="url(#pl-sand)" stroke-width="14" stroke-linejoin="round"/>
+        </svg></div>
+        </div>
       </div>
 
       <form class="brief reveal" data-brief novalidate aria-labelledby="brief-title">
@@ -1131,6 +1158,6 @@
   </div>
 </footer>
 
-<script src="assets/js/main.js?v=20260927" defer></script>
+<script src="assets/js/main.js?v=20261204a" defer></script>
 </body>
 </html>
