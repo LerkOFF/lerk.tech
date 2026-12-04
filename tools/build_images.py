@@ -30,6 +30,7 @@ SITES = {
     "karat": ("karat-desk.png", True, True),
     "rabota": ("rabota-desk.png", True, True),
     "arxprod": ("pf/arx-home.png", False, True),  # новый сайт лейбла, главная
+    "afterlight": ("pf/afterlight-home.png", False, True),  # сайт лейбла Afterlight Records, главная
     "mtdelivery": ("pf/mt-home.png", False, True),  # прототип витрины магазина (не продан)
     "kinozal": ("pf/kinozal-view.jpg", False, True),  # прототип выбора места, вид с места (не продан)
     "lerkvpn": ("gen/note-vpn.png", False, True),  # иллюстрация сервиса каскадных VPN

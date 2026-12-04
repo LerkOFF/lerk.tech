@@ -1,4 +1,4 @@
-// Дополнительные скриншоты для страниц портфолио: новый сайт лейбла (главная).
+// Дополнительные скриншоты для страниц портфолио: новые сайты лейблов (главная).
 // Запуск: node tools/shoot-portfolio.mjs [имя ...]. Результат в tools/raw/pf.
 import { chromium } from 'playwright-core';
 import { mkdir } from 'node:fs/promises';
@@ -16,6 +16,7 @@ const M = {
 // mode: d - десктоп, m - телефон; theme: тема для prefers-color-scheme; sel: прокрутить к селектору; y: прокрутить на y
 const shots = [
   { name: 'arx-home', url: 'https://arxprod.ru/', mode: D, theme: 'dark' },
+  { name: 'afterlight-home', url: 'https://afterlightrecords.ru/', mode: D, theme: 'dark' },
 ];
 const only = process.argv.slice(2);
 const browser = await chromium.launch({ channel: 'chrome', headless: true });

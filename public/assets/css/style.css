@@ -492,6 +492,11 @@ button { font: inherit; }
 .project__title a { color: var(--text); text-decoration-color: color-mix(in srgb, var(--accent) 70%, transparent); }
 .project__title a:hover { color: var(--link); }
 .project__body > p:not(.role) { margin-top: 6px; color: var(--text-2); font-size: 1rem; }
+.project--wide { grid-column: 1 / -1; }
+.quote { margin: 14px 0 0; padding: 2px 0 2px 16px; border-left: 3px solid var(--accent); }
+.quote__text { margin: 0; }
+.quote__text p { color: var(--text); font-size: 1.0625rem; font-style: italic; line-height: 1.5; }
+.quote__by { margin-top: 6px; color: var(--text-2); font-size: .875rem; }
 
 .support {
   margin-top: clamp(40px, 5vw, 56px); padding: clamp(22px, 3vw, 32px);
